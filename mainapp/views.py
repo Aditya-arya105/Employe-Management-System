@@ -1,15 +1,10 @@
 from django.shortcuts import render,redirect
+from django.db.models import Q
 from .models import Employee
-# from django.shortcuts import render
 
-# def home(Request):
-#     if(Request.method=="POST"):
-#         search=Request.POST.get("search")
-#         data=Employee.objects.filter(name__icontains=search)
-#     else:
-#         data=Employee.objects.all()
-#         return redirect('/')
-#     return render(Request,"index.html",{'data':data})
+
+
+
 
 
 def home(Request):
@@ -22,7 +17,9 @@ def home(Request):
     # GET request पर:
     search = Request.session.pop('search', None)  # session से निकालो और हटा दो
     if search:
-        data = Employee.objects.filter(name__icontains=search)
+        data = Employee.objects.filter(Q(name__icontains=search)|Q(email__icontains=search)
+                                       |Q(phone__icontains=search)|Q(salary__icontains=search)
+                                       |Q(city__icontains=search)|Q(state__icontains=search))
     else:
         data = Employee.objects.all()
 
